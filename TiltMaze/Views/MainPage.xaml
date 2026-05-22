@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="TiltMaze.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#0F172A"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid Padding="30">
+
+        <VerticalStackLayout
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Spacing="25">
+
+            <!-- Game Title -->
+            <Label
+                FontAttributes="Bold"
+                FontSize="42"
+                HorizontalTextAlignment="Center"
+                Text="TiltMaze"
+                TextColor="#38BDF8" />
+
+            <!-- Subtitle -->
+            <Label
+                FontSize="18"
+                HorizontalTextAlignment="Center"
+                Text="Sensor Based Maze Game"
+                TextColor="#CBD5E1" />
+
+            <!-- Start Button -->
+            <Button
+                x:Name="StartButton"
+                BackgroundColor="#2563EB"
+                Clicked="StartButton_Clicked"
+                CornerRadius="15"
+                FontAttributes="Bold"
+                FontSize="20"
+                HeightRequest="60"
+                Text="Start Game"
+                TextColor="White"
+                WidthRequest="240" />
+
+            <!-- Levels Button -->
+            <Button
+                x:Name="LevelButton"
+                BackgroundColor="#7C3AED"
+                Clicked="LevelButton_Clicked"
+                CornerRadius="15"
+                FontAttributes="Bold"
+                FontSize="20"
+                HeightRequest="60"
+                Text="Select Level"
+                TextColor="White"
+                WidthRequest="240" />
+
+            <!-- Exit Button -->
+            <Button
+                x:Name="ExitButton"
+                BackgroundColor="#DC2626"
+                Clicked="ExitButton_Clicked"
+                CornerRadius="15"
+                FontAttributes="Bold"
+                FontSize="20"
+                HeightRequest="60"
+                Text="Exit"
+                TextColor="White"
+                WidthRequest="240" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

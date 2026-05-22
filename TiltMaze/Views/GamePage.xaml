@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="TiltMaze.Views.GamePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#020617"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ========================= -->
+        <!-- TOP HUD -->
+        <!-- ========================= -->
+
+        <Grid
+            Padding="20"
+            BackgroundColor="#111827"
+            ColumnDefinitions="*,Auto">
+
+            <VerticalStackLayout>
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="24"
+                    Text="Level 1"
+                    TextColor="White" />
+
+                <Label
+                    x:Name="TimerLabel"
+                    FontSize="18"
+                    Text="Time: 00:00"
+                    TextColor="#38BDF8" />
+
+            </VerticalStackLayout>
+
+            <Button
+                Grid.Column="1"
+                BackgroundColor="#DC2626"
+                CornerRadius="12"
+                HeightRequest="50"
+                Text="Pause"
+                TextColor="White"
+                WidthRequest="100" 
+                Clicked="PauseButton_Clicked" />
+
+        </Grid>
+
+        <!-- ========================= -->
+        <!-- GAME SURFACE -->
+        <!-- ========================= -->
+
+        <AbsoluteLayout
+            x:Name="GameSurface"
+            Grid.Row="1"
+            Margin="20"
+            BackgroundColor="#1E293B">
+
+            <!-- PLAYER BALL -->
+
+            <BoxView
+                x:Name="PlayerBall"
+                AbsoluteLayout.LayoutBounds="50,50,40,40"
+                AbsoluteLayout.LayoutFlags="None"
+                BackgroundColor="#38BDF8"
+                CornerRadius="20" />
+
+            <!-- GOAL -->
+
+            <BoxView
+                x:Name="GoalBox"
+                AbsoluteLayout.LayoutBounds="280,620,50,50"
+                AbsoluteLayout.LayoutFlags="None"
+                BackgroundColor="#22C55E"
+                CornerRadius="10" />
+
+        </AbsoluteLayout>
+
+    </Grid>
+
+</ContentPage>
