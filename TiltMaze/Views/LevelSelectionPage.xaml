@@ -1,49 +1,242 @@
 <?xml version="1.0" encoding="utf-8" ?>
-
 <ContentPage
     x:Class="TiltMaze.Views.LevelSelectionPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="#020617"
+    BackgroundColor="{StaticResource SurfaceContainerLowest}"
+    NavigationPage.HasNavigationBar="False"
     Title="Levels">
 
-    <ScrollView>
+    <Grid>
+        <Grid RowDefinitions="Auto,*,Auto">
 
-        <VerticalStackLayout Padding="25" Spacing="20">
+            <Border Grid.Row="0" Style="{StaticResource HudTopBar}">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Button
+                        x:Name="BackButton"
+                        BackgroundColor="Transparent"
+                        Clicked="BackButton_Clicked"
+                        Text="←"
+                        TextColor="{StaticResource Primary}"
+                        WidthRequest="44" />
+                    <Label
+                        Grid.Column="1"
+                        HorizontalOptions="Center"
+                        Style="{StaticResource LabelHeadline}"
+                        Text="LEVEL SELECTION"
+                        TextColor="{StaticResource Primary}" />
+                    <Label
+                        Grid.Column="2"
+                        FontSize="20"
+                        Text="⏱"
+                        TextColor="{StaticResource Primary}"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
 
-            <Label
-                FontAttributes="Bold"
-                FontSize="36"
-                HorizontalTextAlignment="Center"
-                Text="Select Level"
-                TextColor="White" />
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="20" Spacing="24">
 
-            <Button
-                BackgroundColor="#2563EB"
-                CornerRadius="15"
-                FontSize="20"
-                HeightRequest="70"
-                Text="Level 1"
-                TextColor="White" />
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="12"
+                        RowDefinitions="Auto,Auto,Auto,Auto"
+                        RowSpacing="12">
 
-            <Button
-                BackgroundColor="#334155"
-                CornerRadius="15"
-                FontSize="20"
-                HeightRequest="70"
-                Text="Level 2 (Locked)"
-                TextColor="#94A3B8" />
+                        <Border
+                            x:Name="Level1Card"
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            BackgroundColor="#661C1F29"
+                            HeightRequest="140"
+                            Stroke="{StaticResource PrimaryContainer}"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="2">
+                            <VerticalStackLayout
+                                Padding="12"
+                                Spacing="8"
+                                VerticalOptions="Fill">
+                                <Label Style="{StaticResource LabelCaps}" Text="LEVEL 01" TextColor="{StaticResource PrimaryContainer}" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="36"
+                                    HorizontalOptions="Center"
+                                    Text="01"
+                                    TextColor="{StaticResource White}" />
+                                <HorizontalStackLayout HorizontalOptions="Center" Spacing="2">
+                                    <Label Text="★" TextColor="{StaticResource Primary}" />
+                                    <Label Text="★" TextColor="{StaticResource Primary}" />
+                                    <Label Text="★" TextColor="{StaticResource Primary}" />
+                                </HorizontalStackLayout>
+                                <ProgressBar Progress="1" ProgressColor="{StaticResource PrimaryContainer}" />
+                            </VerticalStackLayout>
+                        </Border>
 
-            <Button
-                BackgroundColor="#334155"
-                CornerRadius="15"
-                FontSize="20"
-                HeightRequest="70"
-                Text="Level 3 (Locked)"
-                TextColor="#94A3B8" />
+                        <Border
+                            x:Name="Level2Card"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Style="{StaticResource GlassPanel}"
+                            HeightRequest="140"
+                            Padding="12">
+                            <VerticalStackLayout Spacing="8" VerticalOptions="Fill">
+                                <Label Style="{StaticResource LabelCaps}" Text="LEVEL 02" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="36"
+                                    HorizontalOptions="Center"
+                                    Text="02"
+                                    TextColor="{StaticResource OnSurface}" />
+                                <HorizontalStackLayout HorizontalOptions="Center" Spacing="2">
+                                    <Label Text="★" TextColor="{StaticResource Primary}" />
+                                    <Label Text="★" TextColor="{StaticResource Primary}" />
+                                    <Label Text="☆" TextColor="{StaticResource Outline}" />
+                                </HorizontalStackLayout>
+                                <ProgressBar Progress="0.66" ProgressColor="{StaticResource Primary}" />
+                            </VerticalStackLayout>
+                        </Border>
 
-        </VerticalStackLayout>
+                        <Border
+                            x:Name="Level3Card"
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Style="{StaticResource GlassPanel}"
+                            HeightRequest="140"
+                            Padding="12">
+                            <VerticalStackLayout Spacing="8" VerticalOptions="Fill">
+                                <Label Style="{StaticResource LabelCaps}" Text="LEVEL 03" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="36"
+                                    HorizontalOptions="Center"
+                                    Text="03" />
+                                <HorizontalStackLayout HorizontalOptions="Center" Spacing="2">
+                                    <Label Text="☆" TextColor="{StaticResource Outline}" />
+                                    <Label Text="☆" TextColor="{StaticResource Outline}" />
+                                    <Label Text="☆" TextColor="{StaticResource Outline}" />
+                                </HorizontalStackLayout>
+                                <ProgressBar Progress="0" ProgressColor="{StaticResource Primary}" />
+                            </VerticalStackLayout>
+                        </Border>
 
-    </ScrollView>
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Opacity="0.5"
+                            Style="{StaticResource GlassPanel}"
+                            HeightRequest="140">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                                <Label FontSize="40" Text="🔒" TextColor="{StaticResource OnSurfaceVariant}" />
+                                <Label Style="{StaticResource LabelCaps}" Text="LOCKED" />
+                            </VerticalStackLayout>
+                        </Border>
 
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Opacity="0.5"
+                            Style="{StaticResource GlassPanel}"
+                            HeightRequest="140">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                                <Label FontSize="40" Text="🔒" />
+                                <Label Style="{StaticResource LabelCaps}" Text="LOCKED" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Opacity="0.5"
+                            Style="{StaticResource GlassPanel}"
+                            HeightRequest="140">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                                <Label FontSize="40" Text="🔒" />
+                                <Label Style="{StaticResource LabelCaps}" Text="LOCKED" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            Opacity="0.5"
+                            Style="{StaticResource GlassPanel}"
+                            HeightRequest="140">        
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                                <Label FontSize="40" Text="🔒" />
+                                <Label Style="{StaticResource LabelCaps}" Text="LOCKED" />
+                            </VerticalStackLayout>
+                        </Border>
+                        
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Opacity="0.5"
+                            Style="{StaticResource GlassPanel}"
+                            HeightRequest="140">        
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                                <Label FontSize="40" Text="🔒" />
+                                <Label Style="{StaticResource LabelCaps}" Text="LOCKED" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </Grid>
+
+                    <Border Style="{StaticResource GlassPanel}">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout>
+                                    <Label
+                                        Style="{StaticResource LabelHeadline}"
+                                        Text="Level 01: Neon Nexus"
+                                        TextColor="{StaticResource PrimaryFixedDim}" />
+                                    <Label
+                                        FontSize="14"
+                                        Text="Navigate through shifting gravity corridors and avoid temporal voids."
+                                        TextColor="{StaticResource OnSurfaceVariant}" />
+                                </VerticalStackLayout>
+                                <Border
+                                    Grid.Column="1"
+                                    BackgroundColor="{StaticResource SurfaceContainerHighest}"
+                                    Padding="12,4"
+                                    Stroke="{StaticResource OutlineVariant}"
+                                    StrokeShape="RoundRectangle 16"
+                                    StrokeThickness="1"
+                                    VerticalOptions="Start">
+                                    <Label
+                                        Style="{StaticResource LabelCaps}"
+                                        Text="RANK: S"
+                                        TextColor="{StaticResource Tertiary}" />
+                                </Border>
+                            </Grid>
+                            <Grid ColumnDefinitions="*,*">
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label FontSize="10" Style="{StaticResource LabelCaps}" Text="BEST TIME" />
+                                    <Label Style="{StaticResource LabelHeadline}" Text="00:42" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label FontSize="10" Style="{StaticResource LabelCaps}" Text="COLLECTIBLES" />
+                                    <Label Style="{StaticResource LabelHeadline}" Text="12/12" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+
+        </Grid>
+
+        <Button
+            x:Name="PlayFabButton"
+            BackgroundColor="{StaticResource PrimaryContainer}"
+            Clicked="PlayFabButton_Clicked"
+            CornerRadius="32"
+            FontSize="28"
+            HeightRequest="64"
+            HorizontalOptions="End"
+            Margin="0,0,30,50"
+            Text="▶"
+            TextColor="{StaticResource OnPrimary}"
+            VerticalOptions="End"
+            WidthRequest="64" />
+    </Grid>
 </ContentPage>

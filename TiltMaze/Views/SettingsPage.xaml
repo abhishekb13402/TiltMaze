@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TiltMaze.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource SurfaceContainerLowest}"
+    NavigationPage.HasNavigationBar="False"
+    Title="Settings">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <Border Grid.Row="0" Style="{StaticResource HudTopBar}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button
+                    x:Name="BackButton"
+                    BackgroundColor="Transparent"
+                    Clicked="BackButton_Clicked"
+                    FontSize="22"
+                    Text="←"
+                    TextColor="{StaticResource Primary}"
+                    WidthRequest="44" />
+                <Label
+                    Grid.Column="1"
+                    HorizontalOptions="Center"
+                    Style="{StaticResource LabelHeadline}"
+                    Text="SYSTEM SETTINGS"
+                    TextColor="{StaticResource Primary}" />
+                <Label
+                    Grid.Column="2"
+                    FontSize="22"
+                    Text="?"
+                    TextColor="{StaticResource Primary}"
+                    VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="24">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource LabelCaps}" Text="SOUND" />
+                    <Border Style="{StaticResource GlassPanel}">
+                        <VerticalStackLayout Spacing="16">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Style="{StaticResource LabelBody}" Text="Master Volume" />
+                                <Label
+                                    Grid.Column="1"
+                                    x:Name="VolumeLabel"
+                                    Style="{StaticResource LabelCaps}"
+                                    Text="85%"
+                                    TextColor="{StaticResource Primary}" />
+                            </Grid>
+                            <Slider
+                                x:Name="VolumeSlider"
+                                Maximum="100"
+                                Minimum="0"
+                                Value="85"
+                                ValueChanged="VolumeSlider_ValueChanged"
+                                MaximumTrackColor="{StaticResource SurfaceContainerHighest}"
+                                MinimumTrackColor="{StaticResource PrimaryContainer}"
+                                ThumbColor="{StaticResource White}" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Style="{StaticResource LabelBody}" Text="Background Music" />
+                                <Switch
+                                    x:Name="MusicSwitch"
+                                    IsToggled="True"
+                                    OnColor="{StaticResource PrimaryContainer}"
+                                    ThumbColor="{StaticResource White}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource LabelCaps}" Text="VIBRATION" />
+                    <Border Style="{StaticResource GlassPanel}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Style="{StaticResource LabelBody}" Text="Haptic Feedback" />
+                            <Switch
+                                x:Name="HapticSwitch"
+                                IsToggled="True"
+                                OnColor="{StaticResource PrimaryContainer}"
+                                ThumbColor="{StaticResource White}" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource LabelCaps}" Text="DIFFICULTY" />
+                    <Border Style="{StaticResource GlassPanel}">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                <Button
+                                    Grid.Column="0"
+                                    x:Name="CadetButton"
+                                    Clicked="DifficultyButton_Clicked"
+                                    Style="{StaticResource NeonGhostButton}"
+                                    Text="CADET" />
+                                <Button
+                                    Grid.Column="1"
+                                    x:Name="PilotButton"
+                                    Clicked="DifficultyButton_Clicked"
+                                    Style="{StaticResource NeonPrimaryButton}"
+                                    Text="PILOT" />
+                                <Button
+                                    Grid.Column="2"
+                                    x:Name="EliteButton"
+                                    Clicked="DifficultyButton_Clicked"
+                                    Style="{StaticResource NeonGhostButton}"
+                                    Text="ELITE" />
+                            </Grid>
+                            <Label
+                                FontSize="13"
+                                HorizontalTextAlignment="Center"
+                                Text="Standard physics with moderate tilt sensitivity."
+                                TextColor="{StaticResource OnSurfaceVariant}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource LabelCaps}" Text="ABOUT" />
+                    <Border Style="{StaticResource GlassPanel}" Padding="0">
+                        <VerticalStackLayout Spacing="5">
+                            <Button
+                                BackgroundColor="Transparent"
+                                Style="{StaticResource NeonGhostButton}"
+                                Text="Privacy Policy" />
+                            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+                            <Button
+                                BackgroundColor="Transparent"
+                                Style="{StaticResource NeonGhostButton}"
+                                Text="Terms of Service" />
+                            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <HorizontalStackLayout
+                        HorizontalOptions="Center">
+                        <Label Style="{StaticResource LabelBody}" 
+                            Text="Version - 1.0"  
+                            TextColor="{StaticResource Primary}"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <Button
+                    BackgroundColor="Transparent"
+                    BorderColor="#4DFF5252"
+                    BorderWidth="1"
+                    Clicked="ResetButton_Clicked"
+                    CornerRadius="12"
+                    FontAttributes="Bold"
+                    HeightRequest="56"
+                    Text="RESET ALL DATA"
+                    TextColor="{StaticResource Error}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

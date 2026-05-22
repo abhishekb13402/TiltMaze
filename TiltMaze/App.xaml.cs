@@ -1,12 +1,13 @@
-﻿namespace TiltMaze
-{
-    public partial class App : Application
-    {
-        public App()
-        {
-            InitializeComponent();
+﻿using TiltMaze.Views;
 
-            MainPage = new AppShell();
-        }
+namespace TiltMaze;
+
+public partial class App : Application
+{
+    public App()
+    {
+        InitializeComponent();
+        Helpers.GameSettings.Load();
+        MainPage = new SplashPage();
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Microsoft.Maui.Dispatching;
 using Microsoft.Maui.Layouts;
+using TiltMaze.Helpers;
 using TiltMaze.Models;
 using TiltMaze.Services;
 
@@ -8,29 +9,45 @@ namespace TiltMaze.Views;
 public partial class GamePage : ContentPage
 {
     private readonly SensorService _sensorService;
-
     private readonly GameEngineService _gameEngineService;
-
     private readonly CollisionService _collisionService;
+    private readonly int _level;
 
     private IDispatcherTimer? _timer;
+    private int _secondsElapsed;
+    private bool _levelCompleted;
+    private bool _isPaused;
 
-    private int _secondsElapsed = 0;
-
-    private bool _levelCompleted = false;
-    public GamePage()
+    public GamePage(int level = 1)
     {
         InitializeComponent();
 
+        _level = level;
+        LevelLabel.Text = level.ToString("D2");
+
         _sensorService = new SensorService();
-
         _gameEngineService = new GameEngineService();
-
         _collisionService = new CollisionService();
 
-        _gameEngineService.InitializeMaze();
+        _gameEngineService.Player.Speed *= GameSettings.SpeedMultiplier;
 
+        InitializeGame();
+    }
+
+    private void InitializeGame()
+    {
+        _levelCompleted = false;
+        _secondsElapsed = 0;
+        ScoreLabel.Text = "0";
+        TimerLabel.Text = "00:00:00";
+
+        GameSurface.Children.Clear();
+
+        _gameEngineService.InitializeMaze();
         DrawMazeWalls();
+
+        GameSurface.Children.Add(PlayerBall);
+        GameSurface.Children.Add(GoalBox);
 
         AbsoluteLayout.SetLayoutBounds(GoalBox, new Rect(
             _gameEngineService.Goal.X,
@@ -39,202 +56,169 @@ public partial class GamePage : ContentPage
             _gameEngineService.Goal.Height));
 
         UpdatePlayerPosition();
+    }
 
+    private void PauseButton_Clicked(object sender, EventArgs e)
+    {
+        if (_levelCompleted)
+            return;
+
+        _isPaused = true;
+        _sensorService.Stop();
+        _timer?.Stop();
+        PauseOverlay.IsVisible = true;
+    }
+
+    private void ResumeButton_Clicked(object sender, EventArgs e)
+    {
+        PauseOverlay.IsVisible = false;
+        _isPaused = false;
+        _sensorService.Start();
+        _timer?.Start();
+    }
+
+    private void RestartButton_Clicked(object sender, EventArgs e)
+    {
+        PauseOverlay.IsVisible = false;
+        _isPaused = false;
+        InitializeGame();
+        _sensorService.Start();
         StartTimer();
     }
 
-    private async void PauseButton_Clicked(object sender, EventArgs e)
+    private async void ExitMenuButton_Clicked(object sender, EventArgs e)
     {
         _sensorService.Stop();
-
         _timer?.Stop();
-
-        bool resume = await DisplayAlert(
-            "Game Paused",
-            "Resume the game?",
-            "Resume",
-            "Exit");
-
-        if (resume)
-        {
-            _sensorService.Start();
-
-            _timer?.Start();
-        }
-        else
-        {
-            await Navigation.PopAsync();
-        }
+        await NavigationHelper.PopToRootAsync();
     }
 
     private void StartTimer()
     {
+        _timer?.Stop();
         _timer = Dispatcher.CreateTimer();
-
         _timer.Interval = TimeSpan.FromSeconds(1);
-
-        _timer.Tick += (s, e) =>
+        _timer.Tick += (_, _) =>
         {
+            if (_isPaused || _levelCompleted)
+                return;
+
             _secondsElapsed++;
-
-            TimerLabel.Text = $"Time: {_secondsElapsed}s";
+            TimerLabel.Text = FormatElapsed(_secondsElapsed);
+            ScoreLabel.Text = (_secondsElapsed * 10).ToString("N0");
         };
-
         _timer.Start();
+    }
+
+    private static string FormatElapsed(int totalSeconds)
+    {
+        int hours = totalSeconds / 3600;
+        int mins = (totalSeconds % 3600) / 60;
+        int secs = totalSeconds % 60;
+        return $"{hours:D2}:{mins:D2}:{secs:D2}";
     }
 
     protected override void OnAppearing()
     {
         base.OnAppearing();
-
         _sensorService.OnSensorChanged += SensorChanged;
-
         _sensorService.Start();
+        StartTimer();
     }
 
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
-
         _sensorService.Stop();
-
         _sensorService.OnSensorChanged -= SensorChanged;
+        _timer?.Stop();
     }
 
     private void SensorChanged(double x, double y)
     {
+        if (_isPaused || _levelCompleted)
+            return;
+
         MainThread.BeginInvokeOnMainThread(() =>
         {
             double moveX = -x * _gameEngineService.Player.Speed;
-
             double moveY = y * _gameEngineService.Player.Speed;
 
-            // =========================
-            // MOVE X AXIS
-            // =========================
-
             double oldX = _gameEngineService.Player.X;
-
             _gameEngineService.Player.X += moveX;
 
-            bool collidedX = false;
-
-            foreach (var wall in _gameEngineService.Walls)
-            {
-                if (_collisionService.CheckCollision(
-                    _gameEngineService.Player.X,
-                    _gameEngineService.Player.Y,
-                    _gameEngineService.Player.Size,
-                    wall))
-                {
-                    collidedX = true;
-                    break;
-                }
-            }
-
-            if (collidedX)
-            {
+            if (CollidesWithAnyWall())
                 _gameEngineService.Player.X = oldX;
-            }
-
-            // =========================
-            // MOVE Y AXIS
-            // =========================
 
             double oldY = _gameEngineService.Player.Y;
-
             _gameEngineService.Player.Y += moveY;
 
-            bool collidedY = false;
-
-            foreach (var wall in _gameEngineService.Walls)
-            {
-                if (_collisionService.CheckCollision(
-                    _gameEngineService.Player.X,
-                    _gameEngineService.Player.Y,
-                    _gameEngineService.Player.Size,
-                    wall))
-                {
-                    collidedY = true;
-                    break;
-                }
-            }
-
-            if (collidedY)
-            {
+            if (CollidesWithAnyWall())
                 _gameEngineService.Player.Y = oldY;
-            }
-
-            // =========================
-            // SCREEN BOUNDARIES
-            // =========================
 
             if (_gameEngineService.Player.X < 20)
                 _gameEngineService.Player.X = 20;
-
             if (_gameEngineService.Player.Y < 20)
                 _gameEngineService.Player.Y = 20;
-
             if (_gameEngineService.Player.X > 290)
                 _gameEngineService.Player.X = 290;
-
             if (_gameEngineService.Player.Y > 600)
                 _gameEngineService.Player.Y = 600;
 
-
-            // =========================
-            // GOAL DETECTION
-            // =========================
-
-            if (!_levelCompleted &&
-                _collisionService.CheckGoalCollision(
-                    _gameEngineService.Player.X,
-                    _gameEngineService.Player.Y,
-                    _gameEngineService.Player.Size,
-                    _gameEngineService.Goal))
+            if (_collisionService.CheckGoalCollision(
+                _gameEngineService.Player.X,
+                _gameEngineService.Player.Y,
+                _gameEngineService.Player.Size,
+                _gameEngineService.Goal))
             {
-                _levelCompleted = true;
-                _sensorService.Stop();
-                _timer?.Stop();
-
-                MainThread.BeginInvokeOnMainThread(async () =>
-                {
-                    await Task.Delay(200);
-
-                    ShowLevelComplete();
-                });
-
+                CompleteLevel();
             }
 
-            // =========================
-            // UPDATE UI
-            // =========================
-
             UpdatePlayerPosition();
-
-
         });
     }
 
-    private async Task ShowLevelComplete()
+    private bool CollidesWithAnyWall()
     {
-        bool nextLevel = await DisplayAlert(
-            "Level Complete 🎉",
-            $"You completed the maze in {_secondsElapsed} seconds!",
-            "Next Level",
-            "Replay");
+        foreach (var wall in _gameEngineService.Walls)
+        {
+            if (_collisionService.CheckCollision(
+                _gameEngineService.Player.X,
+                _gameEngineService.Player.Y,
+                _gameEngineService.Player.Size,
+                wall))
+            {
+                return true;
+            }
+        }
 
-        if (nextLevel)
+        return false;
+    }
+
+    private void CompleteLevel()
+    {
+        if (_levelCompleted)
+            return;
+
+        _levelCompleted = true;
+        _sensorService.Stop();
+        _timer?.Stop();
+
+        int stars = CalculateStars(_secondsElapsed);
+        MainThread.BeginInvokeOnMainThread(async () =>
         {
-            await DisplayAlert(
-                "Coming Soon 🚀",
-                "Level 2 will be added in next phase!",
-                "OK");
-        }
-        else
-        {
-            await Navigation.PopAsync();
-        }
+            await Task.Delay(300);
+            await NavigationHelper.PushResultAsync(_level, _secondsElapsed, stars);
+        });
+    }
+
+    private static int CalculateStars(int seconds)
+    {
+        if (seconds <= 45)
+            return 3;
+        if (seconds <= 90)
+            return 2;
+        return 1;
     }
 
     private void UpdatePlayerPosition()
@@ -252,23 +236,24 @@ public partial class GamePage : ContentPage
     {
         foreach (MazeWall wall in _gameEngineService.Walls)
         {
-            BoxView wallView = new()
+            var wallView = new BoxView
             {
-                BackgroundColor = Color.FromArgb("#475569")
+                BackgroundColor = Color.FromArgb("#47D6FF"),
+                CornerRadius = Math.Min(wall.Width, wall.Height) / 2
+            };
+
+            wallView.Shadow = new Shadow
+            {
+                Brush = Color.FromArgb("#47D6FF"),
+                Radius = 8,
+                Opacity = 0.5f
             };
 
             AbsoluteLayout.SetLayoutBounds(
                 wallView,
-                new Rect(
-                    wall.X,
-                    wall.Y,
-                    wall.Width,
-                    wall.Height));
+                new Rect(wall.X, wall.Y, wall.Width, wall.Height));
 
-            AbsoluteLayout.SetLayoutFlags(
-                wallView,
-                AbsoluteLayoutFlags.None);
-
+            AbsoluteLayout.SetLayoutFlags(wallView, AbsoluteLayoutFlags.None);
             GameSurface.Children.Add(wallView);
         }
     }

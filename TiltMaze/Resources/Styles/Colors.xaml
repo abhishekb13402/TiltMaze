@@ -1,45 +1,68 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <?xaml-comp compile="true" ?>
-<ResourceDictionary 
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
+    <!-- Cyber Labyrinth design tokens (stitch_tiltmaze_neon_ui_redesign) -->
+    <Color x:Key="Background">#0F131C</Color>
+    <Color x:Key="OnBackground">#DFE2EF</Color>
+    <Color x:Key="Surface">#0F131C</Color>
+    <Color x:Key="SurfaceDim">#0F131C</Color>
+    <Color x:Key="SurfaceContainerLowest">#0A0E17</Color>
+    <Color x:Key="SurfaceContainerLow">#181B25</Color>
+    <Color x:Key="SurfaceContainer">#1C1F29</Color>
+    <Color x:Key="SurfaceContainerHigh">#262A34</Color>
+    <Color x:Key="SurfaceContainerHighest">#31353F</Color>
+    <Color x:Key="SurfaceVariant">#31353F</Color>
+    <Color x:Key="OnSurface">#DFE2EF</Color>
+    <Color x:Key="OnSurfaceVariant">#BBC9CF</Color>
+    <Color x:Key="Outline">#859399</Color>
+    <Color x:Key="OutlineVariant">#3C494E</Color>
 
-    <Color x:Key="Primary">#512BD4</Color>
-    <Color x:Key="PrimaryDark">#ac99ea</Color>
-    <Color x:Key="PrimaryDarkText">#242424</Color>
-    <Color x:Key="Secondary">#DFD8F7</Color>
-    <Color x:Key="SecondaryDarkText">#9880e5</Color>
-    <Color x:Key="Tertiary">#2B0B98</Color>
+    <Color x:Key="Primary">#A5E7FF</Color>
+    <Color x:Key="OnPrimary">#003543</Color>
+    <Color x:Key="PrimaryContainer">#00D2FF</Color>
+    <Color x:Key="OnPrimaryContainer">#00566A</Color>
+    <Color x:Key="PrimaryFixed">#B6EBFF</Color>
+    <Color x:Key="PrimaryFixedDim">#47D6FF</Color>
+    <Color x:Key="SurfaceTint">#47D6FF</Color>
 
-    <Color x:Key="White">White</Color>
-    <Color x:Key="Black">Black</Color>
-    <Color x:Key="Magenta">#D600AA</Color>
-    <Color x:Key="MidnightBlue">#190649</Color>
-    <Color x:Key="OffBlack">#1f1f1f</Color>
+    <Color x:Key="Secondary">#EBB2FF</Color>
+    <Color x:Key="OnSecondary">#520072</Color>
+    <Color x:Key="SecondaryContainer">#B600F8</Color>
+    <Color x:Key="OnSecondaryContainer">#FFF6FC</Color>
 
-    <Color x:Key="Gray100">#E1E1E1</Color>
-    <Color x:Key="Gray200">#C8C8C8</Color>
-    <Color x:Key="Gray300">#ACACAC</Color>
-    <Color x:Key="Gray400">#919191</Color>
-    <Color x:Key="Gray500">#6E6E6E</Color>
-    <Color x:Key="Gray600">#404040</Color>
-    <Color x:Key="Gray900">#212121</Color>
-    <Color x:Key="Gray950">#141414</Color>
+    <Color x:Key="Tertiary">#00F7E8</Color>
+    <Color x:Key="OnTertiary">#003733</Color>
+    <Color x:Key="TertiaryContainer">#00D8CB</Color>
+    <Color x:Key="OnTertiaryContainer">#005953</Color>
 
-    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
-    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
-    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
-    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
-    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+    <Color x:Key="Error">#FFB4AB</Color>
+    <Color x:Key="OnError">#690005</Color>
+    <Color x:Key="ErrorContainer">#93000A</Color>
 
-    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
-    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
-    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
-    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
-    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
-    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
-    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
-    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="Gold">#FFD700</Color>
+
+    <!-- Legacy keys mapped for default MAUI styles -->
+    <Color x:Key="PrimaryDark">#47D6FF</Color>
+    <Color x:Key="PrimaryDarkText">#DFE2EF</Color>
+    <Color x:Key="SecondaryDarkText">#EBB2FF</Color>
+    <Color x:Key="MidnightBlue">#0A0E17</Color>
+    <Color x:Key="OffBlack">#0A0E17</Color>
+    <Color x:Key="Magenta">#B600F8</Color>
+    <Color x:Key="Gray100">#DFE2EF</Color>
+    <Color x:Key="Gray200">#BBC9CF</Color>
+    <Color x:Key="Gray300">#859399</Color>
+    <Color x:Key="Gray400">#3C494E</Color>
+    <Color x:Key="Gray500">#31353F</Color>
+    <Color x:Key="Gray600">#262A34</Color>
+    <Color x:Key="Gray900">#181B25</Color>
+    <Color x:Key="Gray950">#0A0E17</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="GlassFillBrush" Color="#661C1F29" />
+    <SolidColorBrush x:Key="PrimaryGlowBrush" Color="#9947D6FF" />
+
 </ResourceDictionary>

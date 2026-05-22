@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TiltMaze.Views.SplashPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource SurfaceContainerLowest}"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <BoxView Color="#0A0E17" />
+
+        <!-- Grid pattern -->
+        <BoxView
+            HeightRequest="800"
+            HorizontalOptions="Fill"
+            Opacity="0.15"
+            VerticalOptions="Center"
+            WidthRequest="800">
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#3347D6FF" Offset="0" />
+                    <GradientStop Color="Transparent" Offset="0.5" />
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <VerticalStackLayout
+            HorizontalOptions="Center"
+            Spacing="12"
+            VerticalOptions="Center">
+
+            <Border
+                BackgroundColor="#331C1F29"
+                HeightRequest="96"
+                HorizontalOptions="Center"
+                Stroke="#3347D6FF"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1"
+                WidthRequest="96">
+                <Label
+                    FontSize="48"
+                    HorizontalOptions="Center"
+                    Text="🎮"
+                    VerticalOptions="Center" />
+            </Border>
+
+            <Label
+                Style="{StaticResource LabelDisplay}"
+                HorizontalOptions="Center"
+                Text="TILTMAZE" />
+
+            <Label
+                Style="{StaticResource LabelCaps}"
+                HorizontalOptions="Center"
+                Text="PRECISION TUNED"
+                TextColor="{StaticResource Primary}" />
+
+            <VerticalStackLayout
+                Margin="0,32,0,0"
+                Spacing="8"
+                WidthRequest="200">
+                <ProgressBar
+                    x:Name="LoadingBar"
+                    HeightRequest="2"
+                    Progress="0"
+                    ProgressColor="{StaticResource PrimaryFixedDim}" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                        Grid.Column="0"
+                        Style="{StaticResource LabelCaps}"
+                        FontSize="9"
+                        Text="INITIALISING HUD" />
+                    <Label
+                        Grid.Column="1"
+                        x:Name="LoadingPercentLabel"
+                        FontSize="9"
+                        Style="{StaticResource LabelCaps}"
+                        Text="0%"
+                        TextColor="{StaticResource Primary}" />
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout
+            HorizontalOptions="Center"
+            Opacity="0.35"
+            Spacing="6"
+            VerticalOptions="End">
+            <BoxView
+                Color="{StaticResource Primary}"
+                CornerRadius="4"
+                HeightRequest="4"
+                HorizontalOptions="Center"
+                WidthRequest="4" />
+            <Label
+                Margin="0,0,0,48"
+                Style="{StaticResource LabelCaps}"
+                FontSize="10"
+                Text="SECURE CONNECTION ESTABLISHED" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

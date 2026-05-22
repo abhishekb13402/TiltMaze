@@ -1,10 +1,12 @@
-﻿namespace TiltMaze
+﻿using TiltMaze.Helpers;
+
+namespace TiltMaze;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        Loaded += (_, _) => StatusBarHelper.ApplyTransparent();
     }
 }

@@ -20,10 +20,12 @@ namespace TiltMaze
                 });
 
             // Pages
+            builder.Services.AddTransient<SplashPage>();
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<GamePage>();
             builder.Services.AddTransient<ResultPage>();
             builder.Services.AddTransient<LevelSelectionPage>();
+            builder.Services.AddTransient<SettingsPage>();
 
             // ViewModels
             builder.Services.AddTransient<MainViewModel>();

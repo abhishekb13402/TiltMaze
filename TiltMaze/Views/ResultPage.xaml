@@ -1,47 +1,126 @@
 <?xml version="1.0" encoding="utf-8" ?>
-
 <ContentPage
     x:Class="TiltMaze.Views.ResultPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="#0F172A"
+    xmlns:controls="clr-namespace:TiltMaze.Views.Controls"
+    BackgroundColor="{StaticResource SurfaceContainerLowest}"
     NavigationPage.HasNavigationBar="False">
 
-    <VerticalStackLayout
-        Padding="30"
-        HorizontalOptions="Center"
-        VerticalOptions="Center"
-        Spacing="25">
+    <Grid>
+        <controls:CyberSceneBackground />
+        <BoxView Color="#990A0E17" InputTransparent="True" />
 
-        <Label
-            FontAttributes="Bold"
-            FontSize="40"
-            Text="Level Complete!"
-            TextColor="#22C55E" />
+        <Grid RowDefinitions="Auto,*">
+            <Border Grid.Row="0" Style="{StaticResource HudTopBar}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="⏸" TextColor="{StaticResource Primary}" />
+                        <Label
+                            x:Name="HeaderLevelLabel"
+                            Style="{StaticResource LabelHeadline}"
+                            Text="LEVEL 01"
+                            TextColor="{StaticResource Primary}" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Grid.Column="1" Spacing="8">
+                        <Label
+                            x:Name="HeaderTimeLabel"
+                            Style="{StaticResource LabelCaps}"
+                            Text="00:00" />
+                        <Label Text="⏱" TextColor="{StaticResource Primary}" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
 
-        <Label
-            FontSize="22"
-            Text="Time: 00:45"
-            TextColor="White" />
+            <ScrollView Grid.Row="1">
+                <Border
+                    Margin="20"
+                    Style="{StaticResource GlassPanel}"
+                    VerticalOptions="Center">
+                    <VerticalStackLayout Spacing="24">
+                        <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                            <Label
+                                HorizontalOptions="Center"
+                                Style="{StaticResource LabelCaps}"
+                                Text="MISSION ACCOMPLISHED"
+                                TextColor="{StaticResource Tertiary}" />
+                            <Label
+                                HorizontalOptions="Center"
+                                FontAttributes="Bold"
+                                FontSize="32"
+                                Text="LEVEL CLEAR"
+                                TextColor="{StaticResource PrimaryContainer}" />
+                        </VerticalStackLayout>
 
-        <Button
-            BackgroundColor="#2563EB"
-            CornerRadius="15"
-            FontSize="18"
-            HeightRequest="55"
-            Text="Next Level"
-            TextColor="White"
-            WidthRequest="220" />
+                        <BoxView HeightRequest="1" Color="#4D47D6FF" />
 
-        <Button
-            BackgroundColor="#DC2626"
-            CornerRadius="15"
-            FontSize="18"
-            HeightRequest="55"
-            Text="Retry"
-            TextColor="White"
-            WidthRequest="220" />
+                        <Border
+                            BackgroundColor="#331C1F29"
+                            Padding="16"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="⏱" TextColor="{StaticResource PrimaryFixedDim}" />
+                                    <Label Style="{StaticResource LabelCaps}" Text="TIME" />
+                                </HorizontalStackLayout>
+                                <Label
+                                    x:Name="TimeResultLabel"
+                                    Grid.Column="1"
+                                    Style="{StaticResource LabelHeadline}"
+                                    Text="00:00" />
+                            </Grid>
+                        </Border>
 
-    </VerticalStackLayout>
+                        <Border
+                            BackgroundColor="#331C1F29"
+                            Padding="16"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0">
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                                    <Label x:Name="Star1" FontSize="32" Text="★" TextColor="{StaticResource Tertiary}" />
+                                    <Label x:Name="Star2" FontSize="32" Text="★" TextColor="{StaticResource Tertiary}" />
+                                    <Label x:Name="Star3" FontSize="32" Text="★" TextColor="{StaticResource Tertiary}" />
+                                </HorizontalStackLayout>
+                                <Label
+                                    x:Name="StarsLabel"
+                                    Style="{StaticResource LabelCaps}"
+                                    Text="STARS EARNED: 3/3" />
+                            </VerticalStackLayout>
+                        </Border>
 
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label 
+                                    Grid.Column="0"
+                                    Style="{StaticResource LabelCaps}" 
+                                    Text="XP GAINED" />
+                                <Label
+                                    Grid.Column="1"
+                                    Style="{StaticResource LabelCaps}"
+                                    Text="+1,200"
+                                    TextColor="{StaticResource Primary}" />
+                            </Grid>
+                            <ProgressBar
+                                HeightRequest="8"
+                                Progress="0.7"
+                                ProgressColor="{StaticResource PrimaryContainer}" />
+                        </VerticalStackLayout>
+
+                        <Button
+                            x:Name="ContinueButton"
+                            Clicked="ContinueButton_Clicked"
+                            Style="{StaticResource NeonPrimaryButton}"
+                            Text="CONTINUE" />
+                        <Button
+                            x:Name="RetryButton"
+                            Clicked="RetryButton_Clicked"
+                            Style="{StaticResource NeonGhostButton}"
+                            Text="RETRY" />
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
+        </Grid>
+    </Grid>
 </ContentPage>

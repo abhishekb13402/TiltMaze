@@ -1,81 +1,165 @@
 <?xml version="1.0" encoding="utf-8" ?>
-
 <ContentPage
     x:Class="TiltMaze.Views.GamePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="#020617"
+    xmlns:controls="clr-namespace:TiltMaze.Views.Controls"
+    BackgroundColor="{StaticResource SurfaceContainerLowest}"
     NavigationPage.HasNavigationBar="False">
 
-    <Grid RowDefinitions="Auto,*">
+    <Grid>
 
-        <!-- ========================= -->
-        <!-- TOP HUD -->
-        <!-- ========================= -->
+        <Grid RowDefinitions="Auto,*">
 
-        <Grid
-            Padding="20"
-            BackgroundColor="#111827"
-            ColumnDefinitions="*,Auto">
+            <!-- HUD -->
+            <Border Grid.Row="0" Style="{StaticResource HudTopBar}">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <HorizontalStackLayout Spacing="12">
+                        <Button
+                            x:Name="PauseButton"
+                            BackgroundColor="#1A47D6FF"
+                            BorderColor="#3347D6FF"
+                            BorderWidth="1"
+                            Clicked="PauseButton_Clicked"
+                            CornerRadius="8"
+                            FontSize="18"
+                            HeightRequest="40"
+                            Text="⏸"
+                            TextColor="{StaticResource Primary}"
+                            WidthRequest="40" />
+                        <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                            <Label Style="{StaticResource LabelCaps}" FontSize="9" Text="LEVEL" />
+                            <Label
+                                x:Name="LevelLabel"
+                                Style="{StaticResource LabelHeadline}"
+                                Text="01"
+                                TextColor="{StaticResource Primary}" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
 
-            <VerticalStackLayout>
+                    <Border
+                        Grid.Column="1"
+                        BackgroundColor="#660A0E17"
+                        HorizontalOptions="Center"
+                        Padding="16,6"
+                        Stroke="#1A47D6FF"
+                        StrokeShape="RoundRectangle 20"
+                        StrokeThickness="1"
+                        VerticalOptions="Center">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label FontSize="16" Text="⏱" TextColor="{StaticResource Primary}" />
+                            <Label
+                                x:Name="TimerLabel"
+                                FontAttributes="Bold"
+                                FontFamily="OpenSansSemibold"
+                                FontSize="14"
+                                Text="00:00:00"
+                                TextColor="{StaticResource Primary}" />
+                        </HorizontalStackLayout>
+                    </Border>
 
-                <Label
-                    FontAttributes="Bold"
-                    FontSize="24"
-                    Text="Level 1"
-                    TextColor="White" />
+                    <VerticalStackLayout
+                        Grid.Column="2"
+                        HorizontalOptions="End"
+                        Spacing="0">
+                        <Label Style="{StaticResource LabelCaps}" FontSize="9" Text="SCORE" />
+                        <Label
+                            x:Name="ScoreLabel"
+                            Style="{StaticResource LabelHeadline}"
+                            Text="0"
+                            TextColor="{StaticResource Tertiary}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
 
-                <Label
-                    x:Name="TimerLabel"
-                    FontSize="18"
-                    Text="Time: 00:00"
-                    TextColor="#38BDF8" />
+            <!-- Game surface -->
+            <Grid Grid.Row="1">
+                <controls:MetallicGridBackground />
 
-            </VerticalStackLayout>
+                <AbsoluteLayout
+                    x:Name="GameSurface"
+                    BackgroundColor="#0A0E17"
+                    Margin="12">
 
-            <Button
-                Grid.Column="1"
-                BackgroundColor="#DC2626"
-                CornerRadius="12"
-                HeightRequest="50"
-                Text="Pause"
-                TextColor="White"
-                WidthRequest="100" 
-                Clicked="PauseButton_Clicked" />
+                    <BoxView
+                        x:Name="PlayerBall"
+                        AbsoluteLayout.LayoutBounds="50,50,40,40"
+                        AbsoluteLayout.LayoutFlags="None"
+                        BackgroundColor="{StaticResource PrimaryFixedDim}"
+                        CornerRadius="20">
+                        <BoxView.Shadow>
+                            <Shadow Brush="#47D6FF" Radius="16" Opacity="0.8" />
+                        </BoxView.Shadow>
+                    </BoxView>
 
+                    <Border
+                        x:Name="GoalBox"
+                        AbsoluteLayout.LayoutBounds="280,620,50,50"
+                        AbsoluteLayout.LayoutFlags="None"
+                        BackgroundColor="{StaticResource Secondary}"
+                        Stroke="{StaticResource SecondaryContainer}"
+                        StrokeShape="RoundRectangle 25"
+                        StrokeThickness="2">
+                        <Border.Shadow>
+                            <Shadow Brush="#B600F8" Radius="20" Opacity="0.7" />
+                        </Border.Shadow>
+                    </Border>
+                </AbsoluteLayout>
+
+                <!-- Tilt hint -->
+                <VerticalStackLayout
+                    HorizontalOptions="Center"
+                    Opacity="0.4"
+                    Spacing="4"
+                    VerticalOptions="End"
+                    Margin="0,0,0,24">
+                    <Label FontSize="32" HorizontalOptions="Center" Text="↻" TextColor="{StaticResource Primary}" />
+                    <Label Style="{StaticResource LabelCaps}" FontSize="10" Text="TILT TO STEER" />
+                </VerticalStackLayout>
+            </Grid>
         </Grid>
 
-        <!-- ========================= -->
-        <!-- GAME SURFACE -->
-        <!-- ========================= -->
-
-        <AbsoluteLayout
-            x:Name="GameSurface"
-            Grid.Row="1"
-            Margin="20"
-            BackgroundColor="#1E293B">
-
-            <!-- PLAYER BALL -->
-
-            <BoxView
-                x:Name="PlayerBall"
-                AbsoluteLayout.LayoutBounds="50,50,40,40"
-                AbsoluteLayout.LayoutFlags="None"
-                BackgroundColor="#38BDF8"
-                CornerRadius="20" />
-
-            <!-- GOAL -->
-
-            <BoxView
-                x:Name="GoalBox"
-                AbsoluteLayout.LayoutBounds="280,620,50,50"
-                AbsoluteLayout.LayoutFlags="None"
-                BackgroundColor="#22C55E"
-                CornerRadius="10" />
-
-        </AbsoluteLayout>
-
+        <!-- Pause overlay -->
+        <Grid
+            x:Name="PauseOverlay"
+            BackgroundColor="#CC0A0E17"
+            IsVisible="False">
+            <Border
+                HorizontalOptions="Center"
+                MaximumWidthRequest="320"
+                Padding="32"
+                Stroke="#3347D6FF"
+                StrokeShape="RoundRectangle 24"
+                StrokeThickness="1"
+                VerticalOptions="Center"
+                WidthRequest="300">
+                <Border.Background>
+                    <SolidColorBrush Color="#99181B25" />
+                </Border.Background>
+                <VerticalStackLayout Spacing="20">
+                    <Label
+                        HorizontalOptions="Center"
+                        Style="{StaticResource LabelDisplay}"
+                        Text="PAUSED" />
+                    <BoxView HeightRequest="1" Color="#4D47D6FF" />
+                    <Button
+                        x:Name="ResumeButton"
+                        Clicked="ResumeButton_Clicked"
+                        Style="{StaticResource NeonPrimaryButton}"
+                        Text="RESUME" />
+                    <Button
+                        x:Name="RestartButton"
+                        Clicked="RestartButton_Clicked"
+                        Style="{StaticResource NeonGhostButton}"
+                        Text="RESTART" />
+                    <Button
+                        x:Name="ExitMenuButton"
+                        BackgroundColor="Transparent"
+                        Clicked="ExitMenuButton_Clicked"
+                        Text="EXIT TO MENU"
+                        TextColor="{StaticResource OnSurfaceVariant}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
     </Grid>
-
 </ContentPage>

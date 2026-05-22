@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="TiltMaze.Views.Controls.MetallicGridBackground"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    InputTransparent="True">
+
+    <Grid>
+        <BoxView Color="#0A0E17" />
+
+        <!-- Horizontal grid lines -->
+        <VerticalStackLayout Spacing="40" Padding="0,20,0,0">
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+            <BoxView HeightRequest="1" Color="#1A47D6FF" />
+        </VerticalStackLayout>
+
+        <BoxView Opacity="0.5">
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#660A0E17" Offset="0" />
+                    <GradientStop Color="Transparent" Offset="0.35" />
+                    <GradientStop Color="#990A0E17" Offset="1" />
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+    </Grid>
+</ContentView>

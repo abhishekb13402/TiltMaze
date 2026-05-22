@@ -1,3 +1,5 @@
+using TiltMaze.Helpers;
+
 namespace TiltMaze.Views;
 
 public partial class MainPage : ContentPage
@@ -7,18 +9,13 @@ public partial class MainPage : ContentPage
         InitializeComponent();
     }
 
-    private async void StartButton_Clicked(object sender, EventArgs e)
-    {
-        await Navigation.PushAsync(new GamePage());
-    }
+    private async void StartButton_Tapped(object? sender, EventArgs e)
+        => await NavigationHelper.PushGameAsync(1);
 
-    private async void LevelButton_Clicked(object sender, EventArgs e)
-    {
-        await Navigation.PushAsync(new LevelSelectionPage());
-    }
+    private async void LevelButton_Tapped(object? sender, EventArgs e)
+        => await NavigationHelper.PushLevelsAsync();
 
-    private void ExitButton_Clicked(object sender, EventArgs e)
-    {
-        Application.Current.Quit();
-    }
+    private async void SettingsButton_Tapped(object? sender, EventArgs e)
+        => await NavigationHelper.PushSettingsAsync();
+
 }
